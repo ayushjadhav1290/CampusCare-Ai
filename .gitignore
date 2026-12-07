@@ -1,0 +1,28 @@
+# Environment variables & secrets (NEVER commit .env files)
+.env
+.env.*
+!.env.example
+
+# Node dependencies & build artifacts
+node_modules/
+dist/
+npm-debug.log*
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime uploads & model weights
+backend/uploads/
+uploads/
+*.pt
+*.onnx
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

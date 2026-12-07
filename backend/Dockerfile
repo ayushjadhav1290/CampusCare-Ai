@@ -2,14 +2,13 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Install dependencies
-COPY package.json package-lock.json ./
+# Install dependencies (repo-root-relative context)
+COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev
 
 # Copy source code
-COPY src ./src
+COPY backend/src ./src
 
-# Environment file is mounted at runtime
 ENV NODE_ENV=production
 
 EXPOSE 5000

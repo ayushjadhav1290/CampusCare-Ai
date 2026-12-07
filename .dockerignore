@@ -1,0 +1,41 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies & build artifacts
+node_modules/
+dist/
+npm-debug.log*
+*.log
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Git & version control
+.git/
+.gitignore
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Documentation & config
+README.md
+*.md
+
+# Runtime uploads & model weights
+backend/uploads/
+uploads/
+*.pt
+*.onnx
+
+# Tests
+tests/

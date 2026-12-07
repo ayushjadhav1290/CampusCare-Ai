@@ -6,8 +6,8 @@ services:
   # ---------------------------------------------------------------
   ai-service:
     build:
-      context: ./ai-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ai-service/Dockerfile
     container_name: campuscare-ai-service
     ports:
       - "8000:8000"
@@ -32,8 +32,8 @@ services:
   # ---------------------------------------------------------------
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: campuscare-backend
     ports:
       - "5000:5000"
@@ -65,8 +65,8 @@ services:
   # ---------------------------------------------------------------
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: frontend/Dockerfile
     container_name: campuscare-frontend
     ports:
       - "5173:80"

@@ -87,7 +87,7 @@ async function seedDemoData() {
 
   const [student, faculty, staff, admin] = await User.create([
     {
-      name: 'Aarav Sharma',
+      name: 'Heramb Mahajan',
       email: 'student@campuscare.edu',
       passwordHash,
       role: ROLES.STUDENT_FACULTY,
@@ -97,7 +97,7 @@ async function seedDemoData() {
       phone: '+91-9876543210',
     },
     {
-      name: 'Dr. Meera Nair',
+      name: 'Dr. Kalyan Bamane',
       email: 'faculty@campuscare.edu',
       passwordHash,
       role: ROLES.STUDENT_FACULTY,
@@ -117,7 +117,7 @@ async function seedDemoData() {
       phone: '+91-9876599887',
     },
     {
-      name: 'Priya Menon',
+      name: 'Ayush Jadhav',
       email: 'admin@campuscare.edu',
       passwordHash,
       role: ROLES.ADMIN,

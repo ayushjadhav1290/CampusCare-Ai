@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.log
+.git/
+.gitignore
+README.md
+package-lock.json
+vite.config.js
+tailwind.config.js
+postcss.config.js
+index.html
+Dockerfile
+.dockerignore
+nginx.conf
+src/

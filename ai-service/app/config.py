@@ -18,6 +18,7 @@ class Settings(BaseModel):
     min_blur_variance: float = 35.0
     min_brightness: float = 28.0
     max_brightness: float = 245.0
+    allowed_origins: str = os.getenv("ALLOWED_ORIGINS", "*")
 
 
 @lru_cache()

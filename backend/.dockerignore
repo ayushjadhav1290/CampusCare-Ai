@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+npm-debug.log*
+*.log
+.git/
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+uploads/
+tests/

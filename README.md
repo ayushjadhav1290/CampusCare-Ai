@@ -68,3 +68,83 @@ npm run dev
 - **Faculty**: `faculty@campuscare.edu`
 - **Staff / Security**: `security@campuscare.edu`
 - **Administrator**: `admin@campuscare.edu`
+
+---
+
+## Deployment
+
+### Option 1: Docker Compose (Recommended)
+
+1. Copy environment examples and fill in production values:
+
+```powershell
+copy backend\.env.example backend\.env
+copy ai-service\.env.example ai-service\.env
+```
+
+2. Edit `backend/.env` and `ai-service/.env`:
+   - Set `MONGO_URI` to your MongoDB Atlas connection string (required in production).
+   - Set `JWT_SECRET` to a long random string.
+   - Set `FRONTEND_URL` to your deployed frontend origin.
+   - Set `ALLOW_MEMORY_DB_FALLBACK=false` and `SEED_DEMO_DATA=false`.
+
+3. Build and start all services:
+
+```powershell
+docker-compose up --build -d
+```
+
+Services will be available at:
+- Frontend: `http://localhost:5173` (nginx port 80 mapped to 5173)
+- Backend API: `http://localhost:5000`
+- AI Microservice: `http://localhost:8000`
+
+4. Stop services:
+
+```powershell
+docker-compose down
+```
+
+### Option 2: Manual Deployment
+
+#### 1. AI Microservice (Python 3.12)
+```powershell
+cd "ai-service"
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+# Edit .env: set AI_LIGHTWEIGHT_MODE=false for full models, or true for lightweight
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+#### 2. Backend (Node.js)
+```powershell
+cd "backend"
+copy .env.example .env
+# Edit .env: set MONGO_URI, JWT_SECRET, NODE_ENV=production, ALLOW_MEMORY_DB_FALLBACK=false
+npm install
+npm start
+```
+
+#### 3. Frontend (React + Vite)
+```powershell
+cd "frontend"
+copy .env.example .env  # create if needed; set VITE_API_URL to your backend origin
+npm install
+npm run build
+# Serve the `dist/` folder with any static file host (nginx, Vercel, Netlify, etc.)
+```
+
+### Production Checklist
+
+- [ ] `MONGO_URI` set to MongoDB Atlas (memory DB fallback disabled in production)
+- [ ] `JWT_SECRET` changed to a long random value
+- [ ] `NODE_ENV=production` (disables memory DB fallback and demo seeding)
+- [ ] `SEED_DEMO_DATA=false`
+- [ ] `FRONTEND_URL` set to your frontend origin (CORS)
+- [ ] `ALLOWED_ORIGINS` set in AI service to your backend origin(s)
+- [ ] Cloudinary credentials set (or images fall back to local `/uploads`)
+- [ ] SMTP credentials set for email notifications (or emails are logged only)
+- [ ] `.env` files are NOT committed to version control (see `.gitignore`)
+

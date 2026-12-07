@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+*.log
+.git/
+.gitignore
+README.md
+requirements.txt
+Dockerfile
+.dockerignore
+tests/
+*.pt
+*.onnx

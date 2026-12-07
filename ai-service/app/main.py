@@ -14,7 +14,6 @@ from app.config import get_settings
 from app.services.quality import analyze_image_quality
 from app.services.vision_models import registry, NON_ITEM_YOLO_CLASSES
 from app.services.matcher import rank_candidates
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -37,9 +36,12 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+settings = get_settings()
+allowed_origins = [o.strip() for o in settings.allowed_origins.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins if allowed_origins else ["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

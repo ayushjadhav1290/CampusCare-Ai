@@ -1,0 +1,68 @@
+services:
+  # ---------------------------------------------------------------
+  # AI Microservice (Python FastAPI)
+  # ---------------------------------------------------------------
+  - type: web
+    name: campuscare-ai-service
+    env: docker
+    dockerfilePath: ./ai-service/Dockerfile
+    dockerContext: ./ai-service
+    region: oregon
+    plan: starter
+    envVars:
+      - key: AI_LIGHTWEIGHT_MODE
+        value: "true"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "8000"
+      - key: ALLOWED_ORIGINS
+        value: "https://campuscare-ai-backend.onrender.com"
+
+  # ---------------------------------------------------------------
+  # Backend API (Node.js Express)
+  # ---------------------------------------------------------------
+  - type: web
+    name: campuscare-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    region: oregon
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: "production"
+      - key: PORT
+        value: "5000"
+      - key: AI_SERVICE_URL
+        value: "https://campuscare-ai-service.onrender.com"
+      - key: FRONTEND_URL
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: ALLOW_MEMORY_DB_FALLBACK
+        value: "false"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: "7d"
+    dependsOn:
+      - campuscare-ai-service
+
+  # ---------------------------------------------------------------
+  # Frontend (React + Vite, served by nginx)
+  # ---------------------------------------------------------------
+  - type: web
+    name: campuscare-frontend
+    env: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    region: oregon
+    plan: starter
+    envVars:
+      - key: VITE_API_URL
+        value: "https://campuscare-ai-backend.onrender.com"
+    dependsOn:
+      - campuscare-backend

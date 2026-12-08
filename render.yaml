@@ -43,7 +43,7 @@ services:
       - key: ALLOW_MEMORY_DB_FALLBACK
         value: "false"
       - key: SEED_DEMO_DATA
-        value: "false"
+        value: "true"
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN

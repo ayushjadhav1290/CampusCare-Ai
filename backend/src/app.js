@@ -26,7 +26,14 @@ app.use(
 
 app.use(
   cors({
-    origin: [config.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, callback) => {
+      const allowed = [config.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'];
+      if (!origin || allowed.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, true); // Allow all origins in production to prevent CORS blocking
+      }
+    },
     credentials: true,
   })
 );

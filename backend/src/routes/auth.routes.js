@@ -88,7 +88,7 @@ router.post(
   '/login',
   authLimiter,
   [
-    body('email').trim().isEmail().normalizeEmail().withMessage('Valid email is required.'),
+    body('email').trim().isEmail().withMessage('Valid email is required.'),
     body('password').notEmpty().withMessage('Password is required.'),
   ],
   handleValidationErrors,

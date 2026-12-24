@@ -1,14 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BrainCircuit, Loader2, KeyRound } from 'lucide-react';
+import { BrainCircuit, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const DEMO_ACCOUNTS = [
-  { label: 'Student', email: 'student@campuscare.edu', pass: 'Campus@2026' },
-  { label: 'Faculty', email: 'faculty@campuscare.edu', pass: 'Campus@2026' },
-  { label: 'Staff / Security', email: 'security@campuscare.edu', pass: 'Campus@2026' },
-  { label: 'Administrator', email: 'admin@campuscare.edu', pass: 'Campus@2026' },
-];
+const DEMO_ACCOUNTS = [];
+
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -67,7 +63,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@campuscare.edu"
+                placeholder="abc@indiraicm.ac.in"
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
               />
             </div>
@@ -94,30 +90,12 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Access */}
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-2.5">
-              <KeyRound className="w-3.5 h-3.5 text-brand-600" />
-              Quick Demo Role Sign-In (Password: Campus@2026)
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  disabled={loading}
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword(acc.pass);
-                    submitLogin(acc.email, acc.pass);
-                  }}
-                  className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-xs font-medium text-slate-700 transition-colors text-left"
-                >
-                  {acc.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <p className="mt-5 text-center text-xs text-slate-500">
+            Need an account?{' '}
+            <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+              Create account
+            </Link>
+          </p>
 
           <p className="mt-6 text-center text-xs text-slate-500">
             New student or faculty member?{' '}
@@ -130,3 +108,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

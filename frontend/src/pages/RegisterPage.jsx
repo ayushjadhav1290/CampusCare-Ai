@@ -72,7 +72,7 @@ export default function RegisterPage() {
                   required
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Riya Verma"
+                  placeholder="ABC ABC"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>
@@ -98,7 +98,7 @@ export default function RegisterPage() {
                   required
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="riya@college.edu"
+                  placeholder="abc@indiraicm.ac.in"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>

@@ -63,11 +63,10 @@ npm run dev
 
 ---
 
-## Demo Accounts (Password: `Campus@2026`)
-- **Student**: `student@campuscare.edu`
-- **Faculty**: `faculty@campuscare.edu`
-- **Staff / Security**: `security@campuscare.edu`
-- **Administrator**: `admin@campuscare.edu`
+## Admin Account (Password: `Campus@2026`)
+- **Administrator**: `ayush.jadhav@indiraicem.ac.in`
+
+All other users (students/faculty/staff) must self-register with an `@indiraicem.ac.in` email.
 
 ---
 
@@ -147,4 +146,5 @@ npm run build
 - [ ] Cloudinary credentials set (or images fall back to local `/uploads`)
 - [ ] SMTP credentials set for email notifications (or emails are logged only)
 - [ ] `.env` files are NOT committed to version control (see `.gitignore`)
+
 

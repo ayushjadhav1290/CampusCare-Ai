@@ -147,7 +147,7 @@ test('End-to-end Auth, Report Found, Report Lost, Admin Match Review, Claim & Re
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       name: 'Test Student',
-      email: 'teststudent@campuscare.edu',
+      email: 'teststudent@indiraicem.ac.in',
       password: 'Password123!',
       campusId: 'BE-2026-999',
       subRole: 'student',
@@ -163,7 +163,7 @@ test('End-to-end Auth, Report Found, Report Lost, Admin Match Review, Claim & Re
   const adminLogin = await fetch(`${baseUrl}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'admin@campuscare.edu', password: 'Campus@2026' }),
+    body: JSON.stringify({ email: 'admin@indiraicem.ac.in', password: 'Campus@2026' }),
   });
   assert.equal(adminLogin.status, 200);
   const { token: adminToken } = await adminLogin.json();
@@ -171,7 +171,7 @@ test('End-to-end Auth, Report Found, Report Lost, Admin Match Review, Claim & Re
   const staffLogin = await fetch(`${baseUrl}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'security@campuscare.edu', password: 'Campus@2026' }),
+    body: JSON.stringify({ email: 'security@indiraicem.ac.in', password: 'Campus@2026' }),
   });
   assert.equal(staffLogin.status, 200);
   const { token: staffToken } = await staffLogin.json();

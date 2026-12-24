@@ -24,7 +24,13 @@ router.post(
   authLimiter,
   [
     body('name').trim().isLength({ min: 2, max: 100 }).withMessage('Name must be 2-100 characters.'),
-    body('email').trim().isEmail().normalizeEmail().withMessage('Valid campus email is required.'),
+    body('email').trim().isEmail().normalizeEmail().withMessage('Valid campus email is required.')
+      .custom((value) => {
+        if (!/@indiraicem\.ac\.in$/i.test(value)) {
+          throw new Error('Only @indiraicem.ac.in campus emails are allowed.');
+        }
+        return true;
+      }),
     body('password')
       .isLength({ min: 8, max: 128 })
       .withMessage('Password must be at least 8 characters long.'),

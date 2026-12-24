@@ -4,7 +4,7 @@ const { ROLES } = require('../constants/domain');
 
 async function seedDemoData() {
   // Ensure the primary admin account exists
-  const adminEmail = 'ayush.jadhav@indiraicm.ac.in';
+  const adminEmail = 'ayush.jadhav@indiraicem.ac.in';
   const existingAdmin = await User.findOne({ email: adminEmail });
   if (!existingAdmin) {
     const passwordHash = await bcrypt.hash('Campus@2026', 10);

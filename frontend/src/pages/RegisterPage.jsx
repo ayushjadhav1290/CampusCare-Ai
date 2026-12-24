@@ -98,7 +98,7 @@ export default function RegisterPage() {
                   required
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="abc@indiraicm.ac.in"
+                  placeholder="abc@indiraicem.ac.in"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>

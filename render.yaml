@@ -37,7 +37,7 @@ services:
       - key: AI_SERVICE_URL
         value: "https://campuscare-ai-service.onrender.com"
       - key: FRONTEND_URL
-        value: "https://campuscare-frontend.onrender.com"
+        value: "https://campuscare-ai-nzt2.onrender.com/"
       - key: MONGO_URI
         sync: false
       - key: ALLOW_MEMORY_DB_FALLBACK
